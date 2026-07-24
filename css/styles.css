@@ -338,6 +338,19 @@ ul, ol { padding-left: 1.15rem; }
 .article-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .article-meta svg { width: 15px; height: 15px; }
 
+/* ---------- Work gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.shot { position: relative; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow-md); aspect-ratio: 4 / 3; background: var(--mist-2); border: 1px solid var(--line); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.shot:hover img { transform: scale(1.07); }
+.shot figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 34px 16px 15px; color: #fff;
+  font-family: var(--font-head); font-weight: 600; font-size: .94rem;
+  background: linear-gradient(to top, rgba(6,32,38,.9), rgba(6,32,38,.45) 55%, rgba(6,32,38,0));
+  display: flex; align-items: center; gap: 8px;
+}
+.shot figcaption svg { width: 16px; height: 16px; color: var(--teal-400); flex: none; }
+
 /* ---------- Post cards ---------- */
 .post { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .25s ease; height: 100%; }
 .post:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
@@ -419,6 +432,7 @@ ul, ol { padding-left: 1.15rem; }
   .split--reverse .split__media { order: 0; }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .area-grid { grid-template-columns: repeat(3, 1fr); }
   .contact-grid { grid-template-columns: 1fr; gap: 34px; }
@@ -448,9 +462,11 @@ ul, ol { padding-left: 1.15rem; }
   .area-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
   .topbar__left .topbar__item:nth-child(2) { display: none; }
+  .topbar__right { display: none; }
+  .topbar__left { justify-content: center; }
   .hero__grid { padding: 60px 0 66px; }
   .brand__tag { display: none; }
 }
 @media (max-width: 420px) {
-  .stats, .area-grid { grid-template-columns: 1fr; }
+  .stats, .area-grid, .gallery { grid-template-columns: 1fr; }
 }

@@ -117,11 +117,15 @@ A hidden honeypot field (`company_website`) is already included for basic spam p
 ├── 404.html                                    Custom not-found page
 ├── css/styles.css                              All styling
 ├── js/main.js                                  Nav, animations, FAQ, form handling
-├── images/                                     Illustrations & social image
+├── images/                                     Photos, illustrations & social image
 │   ├── og-image.png                            Social share image (1200×630)
-│   ├── hero-scene.svg                          Homepage hero background (San Diego scene)
-│   ├── spray-foam-install.svg                  Foam being applied between studs
-│   └── house-cutaway.svg                        How-it-works cutaway diagram
+│   ├── work-attic-foam.jpg                     Homepage hero background (real photo)
+│   ├── work-wall-crew.jpg                       "Why Cali-Cool" + gallery (real photo)
+│   ├── work-wall-closeup.jpg                   Gallery photo
+│   ├── work-spray-gun.jpg                      Gallery photo
+│   ├── house-cutaway.svg                        How-it-works cutaway diagram (illustration)
+│   ├── hero-scene.svg                          Unused illustrated hero (kept as a spare)
+│   └── spray-foam-install.svg                  Unused foam illustration (kept as a spare)
 ├── favicon.svg                                 Site icon
 ├── site.webmanifest                            PWA manifest
 ├── sitemap.xml                                 Search-engine sitemap
@@ -135,7 +139,9 @@ A hidden honeypot field (`company_website`) is already included for basic spam p
 
 - **Colors** live as CSS variables at the top of `css/styles.css` (`--teal-*`, `--sun-*`, `--ink-*`). Change them in one place to re-theme the whole site.
 - **Fonts** are Poppins (headings) + Inter (body), loaded from Google Fonts.
-- **Images**: the site uses custom SVG illustrations (no copyright issues, super fast, razor-sharp on any screen) — a hero scene, a "foam being applied" graphic, and a house cutaway. **To use real job photos instead**, drop a `.jpg`/`.webp` into `images/` and point the existing `<img>` at it. For example, in `index.html` swap `src="images/spray-foam-install.svg"` for your photo, and keep the descriptive `alt` text (great for SEO). Recommended sizes: hero ~1600×900, section images ~1200×900. The layout and styling handle the rest automatically.
+- **Photos**: the homepage now uses **real spray-foam photos** — as the hero background (`work-attic-foam.jpg`), in the "Why Cali-Cool" section (`work-wall-crew.jpg`), and in the "Our Recent Work" gallery (all four `work-*.jpg`). To swap in your own, drop a `.jpg`/`.webp` into `images/` and point the existing `<img src="...">` at it, keeping the descriptive `alt` text (good for SEO). Recommended sizes: hero ~1600×900, gallery/section ~1200×900.
+  - ⚠️ **Gallery captions are placeholders** — "Attic roofline foam · Clairemont", "New-build wall foam · Carlsbad", etc. Edit the `<figcaption>` text in `index.html` to match your actual jobs (or remove the neighborhoods).
+- **Illustrations**: `house-cutaway.svg` (the "how it works" diagram) is a custom SVG. Two spare illustrations (`hero-scene.svg`, `spray-foam-install.svg`) are left in `images/` in case you want to revert the hero or "Why" section to graphics — they aren't referenced by any page. Colors live as CSS variables in `css/styles.css`.
 - **Regenerate the OG image**: the source Python (Pillow) script that produced `images/og-image.png` can be re-run if you change branding.
 
 ---
